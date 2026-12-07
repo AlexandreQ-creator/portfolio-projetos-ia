@@ -9,10 +9,12 @@
   const INDICE = {"copiando ou falhou": 0, "copiado": 0, "aguardando aprovacao": 0, "aprovado": 1,
     "na fila da janela": 2, "convertendo": 2, "convertido": 3, "instalado": 3, "concluido": 4};
 
-  function filme(titulo, ano, tmdbid) {
-    return {tmdbid: String(tmdbid), titulo_ptbr: titulo, ano: ano, titulo_pasta: `${titulo} (${ano})`,
-      confere: "✓ duração confere"};
+  function filme(titulo, ano, tmdbid, confere) {
+    return {tmdbid: String(tmdbid), titulo_ptbr: titulo, ano: ano, confere: confere,
+      titulo_pasta: ano ? `${titulo} (${ano})` : titulo};
   }
+  /* filme inventado da própria demonstração: é o único que mostra a conferência */
+  const daDemo = (titulo, ano, tmdbid) => filme(titulo, ano, tmdbid, "✓ duração confere");
 
   function criarDemo(agora) {
     const inicio = agora();
@@ -42,10 +44,10 @@
     }
 
     const farol = disco("FAROL_DE_PAPEL", 1, "aguardando aprovacao",
-      [filme("O Farol de Papel", 1987, 100001), filme("Farol de Papel: o Retorno", 1991, 100002)]);
-    const vila = disco("SESSAO_DA_VILA", 2, "aprovado", [filme("A Última Sessão da Vila", 1994, 100003)]);
+      [daDemo("O Farol de Papel", 1987, 100001), daDemo("Farol de Papel: o Retorno", 1991, 100002)]);
+    const vila = disco("SESSAO_DA_VILA", 2, "aprovado", [daDemo("A Última Sessão da Vila", 1994, 100003)]);
     nomear(vila, vila.alternativas[0]);
-    const mapa = disco("MAPA_DE_INVERNO", 3, "concluido", [filme("Mapa de Inverno", 2002, 100004)]);
+    const mapa = disco("MAPA_DE_INVERNO", 3, "concluido", [daDemo("Mapa de Inverno", 2002, 100004)]);
     nomear(mapa, mapa.alternativas[0]);
     evento(farol, "copiado", inicio - 900000);
     evento(vila, "aprovado", inicio - 600000);
@@ -56,8 +58,7 @@
     const tarefas = [];
     let copiado = 0;        // milissegundos de cópia já feitos do disco novo
     let ultimaCopia = 0;    // instante em que a cópia foi contada pela última vez
-    let fila = [];          // rótulos à espera de conversão
-    let fase = null;        // {rotulo, etapa, desde}
+    let fila = [];          // {rotulo, desde}: hora marcada da conversão de cada disco
 
     const viva = (acao, rotulo) => tarefas.find(t => t.acao === acao && !t.terminou &&
       (rotulo === undefined || t.rotulo === rotulo));
@@ -81,46 +82,36 @@
       if (copiado < COPIA_MS) return;
       d.copia = null;
       d.n = 4;
-      d.alternativas = [filme("Verão na Serra", 1998, 100005)];
+      d.alternativas = [daDemo("Verão na Serra", 1998, 100005)];
       mudar(d, "aguardando aprovacao");
       evento(d, "copiado", ms);
       terminar(t, "Disco copiado.", ms);
     }
 
+    /* o próximo disco converte enquanto o anterior é instalado e legendado */
     function avancarFila(ms) {
-      const t = viva("preparar_fila");
-      for (;;) {
-        if (!fase) {
-          if (!fila.length) {
-            if (t) terminar(t, "Fila terminada.", ms);
-            return;
-          }
-          fase = {rotulo: fila.shift(), etapa: "convertendo", desde: fase ? fase.desde : ms};
-          mudar(discos.find(d => d.rotulo === fase.rotulo), "convertendo");
+      for (const item of fila) {
+        const d = discos.find(x => x.rotulo === item.rotulo);
+        const convertido = item.desde + CONVERSAO_MS;
+        const instalado = convertido + INSTALA_MS;
+        const concluido = instalado + LEGENDA_MS;
+        if (ms < item.desde) continue;
+        const passos = [["convertido", convertido, "convertido"], ["instalado", instalado, "instalado"],
+          ["concluido", concluido, "legenda"]];
+        let etapa = "convertendo";
+        for (const [nova, quando, texto] of passos) {
+          if (ms < quando) break;
+          etapa = nova;
+          if (!d.eventos.some(e => e.texto === texto)) evento(d, texto, quando);
         }
-        const d = discos.find(x => x.rotulo === fase.rotulo);
-        const duracao = {convertendo: CONVERSAO_MS, convertido: INSTALA_MS, instalado: LEGENDA_MS}[fase.etapa];
-        const passado = ms - fase.desde;
-        if (passado < duracao) {
-          d.conversao = fase.etapa !== "convertendo" ? null : {pct: Math.round(passado / duracao * 1000) / 10,
-            fps: 96, restante_s: Math.round((duracao - passado) / 1000), estimado: false, parada: false};
-          return;
-        }
-        const fim = fase.desde + duracao;
-        d.conversao = null;
-        if (fase.etapa === "convertendo") {
-          mudar(d, "convertido"); evento(d, "convertido", fim);
-          fase = {rotulo: d.rotulo, etapa: "convertido", desde: fim};
-        } else if (fase.etapa === "convertido") {
-          mudar(d, "instalado"); evento(d, "instalado", fim);
-          fase = {rotulo: d.rotulo, etapa: "instalado", desde: fim};
-        } else {
-          mudar(d, "concluido"); evento(d, "legenda", fim);
-          if (!fila.length) { fase = null; continue; }
-          fase = {rotulo: fila.shift(), etapa: "convertendo", desde: fim};
-          mudar(discos.find(x => x.rotulo === fase.rotulo), "convertendo");
-        }
+        mudar(d, etapa);
+        const passado = ms - item.desde;
+        d.conversao = etapa !== "convertendo" ? null : {pct: Math.round(passado / CONVERSAO_MS * 1000) / 10,
+          fps: 96, restante_s: Math.round((CONVERSAO_MS - passado) / 1000), estimado: false, parada: false};
       }
+      fila = fila.filter(item => discos.find(x => x.rotulo === item.rotulo).etapa !== "concluido");
+      const t = viva("preparar_fila");
+      if (t && !fila.length) terminar(t, "Fila terminada.", ms);
     }
 
     function avancar() {
@@ -170,7 +161,10 @@
         const novo = discos.find(x => x.rotulo === NOVO);
         if (novo && novo.etapa !== "copiando ou falhou")
           return res(false, "Na demonstração há um só disco novo. Recarregue a página para recomeçar.");
-        if (!novo) discos.push(disco(NOVO, null, "copiando ou falhou", []));
+        if (!novo) {
+          copiado = 0;
+          discos.push(disco(NOVO, null, "copiando ou falhou", []));
+        }
         ultimaCopia = agora();
         return res(true, "Começou. Acompanhe pelo painel.", criarTarefa("copiar_continuo"));
       }
@@ -184,7 +178,8 @@
         const prontos = discos.filter(x => x.etapa === "aprovado");
         if (!prontos.length) return res(false, "Nenhum disco aprovado esperando conversão.");
         prontos.forEach(x => mudar(x, "na fila da janela"));
-        fila = prontos.map(x => x.rotulo);
+        const comeco = agora();
+        fila = prontos.map((x, i) => ({rotulo: x.rotulo, desde: comeco + i * CONVERSAO_MS}));
         const t = criarTarefa("preparar_fila");
         avancarFila(agora());
         return res(true, "Começou. Acompanhe pelo painel.", t);
@@ -192,12 +187,12 @@
       if (!d) return res(false, "Não conheço esse disco.");
       if (c.acao === "aprovar") {
         const a = d.alternativas.find(x => x.tmdbid === String(c.tmdb)) ||
-          filme("Filme nº " + String(c.tmdb), 2000, c.tmdb);
+          filme("Filme nº " + String(c.tmdb), null, c.tmdb, null);
         aprovar(d, a);
         return res(true, "Feito.");
       }
       if (c.acao === "buscar") {
-        d.alternativas = [filme(String(c.busca), c.ano || 2000, 100099)];
+        d.alternativas = [filme(String(c.busca), c.ano || null, 100099, null)];
         mudar(d, "aguardando aprovacao");
         return res(true, "Feito.");
       }

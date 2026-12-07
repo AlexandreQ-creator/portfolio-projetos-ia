@@ -26,19 +26,19 @@ O maior aprendizado foi saber onde a IA ajuda e onde um script simples resolve m
 
 **[Abrir a demonstração do Painel DVD](https://alexandreq-creator.github.io/portfolio-projetos-ia/demo/painel-dvd/)**
 
-É a mesma tela que uso em casa, com filmes inventados. Os botões só simulam: nenhum disco é lido, copiado ou convertido, e o código que faz isso não está neste repositório. Recarregue a página para recomeçar.
+É a tela do painel que estou criando, com filmes inventados. Os botões só simulam: nenhum disco é lido, copiado ou convertido, e o código que faz isso não está neste repositório. Recarregue a página para recomeçar.
 
 ## IA onde precisa, script onde basta
 
-Para catalogar os DVDs, fotografo capa e contracapa. Num teste com 14 discos, comecei pelo que não usa IA:
+Para catalogar os DVDs, fotografo capa e contracapa. A primeira tentativa foi com IA (Gemini), e numa contracapa ela escreveu um formato de áudio diferente do impresso. Depois testei, em 14 discos, o que não usa IA:
 
 | Método sem IA | Resultado nos 14 discos |
 |---|---|
-| Leitura do código de barras | 9 |
+| Leitura do código de barras (registra a edição, não identifica o filme) | 9 |
 | Leitura da duração impressa no verso (OCR) | 8 |
 | Comparação da capa com o pôster do filme | 8, sem falso acerto |
 
-Testei também a leitura das capas por IA (Gemini). Numa contracapa, ela escreveu um formato de áudio diferente do impresso. Por isso, a IA propõe e a conferência decide.
+Por isso, a IA propõe e a conferência decide.
 
 ## Tecnologias
 

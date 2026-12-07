@@ -86,3 +86,40 @@ test("rota desconhecida responde 404 e acao desconhecida recusa", () => {
   assert.strictEqual(d.responder("/api/nada").status, 404);
   assert.strictEqual(acao(d, {acao: "formatar"}).ok, false);
 });
+
+test("com a fila rodando o painel nunca pede Iniciar numa janela que nao existe", () => {
+  const d = novo();
+  acao(d, {acao: "aprovar_todos"});
+  acao(d, {acao: "preparar_fila"});
+  for (t = 0; t <= 90000; t += 500) {
+    const ds = estado(d).discos;
+    const parado = ds.some(x => x.etapa === "na fila da janela") && !ds.some(x => x.etapa === "convertendo");
+    assert.ok(!parado, "fila parada em t=" + t);
+  }
+  assert.ok(estado(d).discos.every(x => x.etapa === "concluido"));
+  assert.strictEqual(estado(d).tarefas[0].terminou, true);
+});
+
+test("copiar de novo depois de apagar o disco novo mostra o progresso", () => {
+  const d = novo();
+  acao(d, {acao: "copiar_continuo"});
+  t = 30000;
+  acao(d, {acao: "aprovar_todos"});
+  acao(d, {acao: "preparar_fila"});
+  t = 200000;
+  assert.strictEqual(acao(d, {acao: "apagar", rotulo: "VERAO_NA_SERRA", confirmacao: "sim"}).ok, true);
+  acao(d, {acao: "copiar_continuo"});
+  t = 205000;
+  assert.strictEqual(disco(d, "VERAO_NA_SERRA").etapa, "copiando ou falhou");
+  assert.ok(estado(d).gaveta.copia.pct_estimado < 100);
+});
+
+test("nome ou numero digitado nao ganha ano inventado nem conferencia", () => {
+  const d = novo();
+  acao(d, {acao: "buscar", rotulo: "FAROL_DE_PAPEL", busca: "Matrix"});
+  const a = disco(d, "FAROL_DE_PAPEL").alternativas[0];
+  assert.deepStrictEqual([a.ano, a.titulo_pasta, a.confere], [null, "Matrix", null]);
+  acao(d, {acao: "aprovar", rotulo: "FAROL_DE_PAPEL", tmdb: "603"});
+  const f = disco(d, "FAROL_DE_PAPEL");
+  assert.deepStrictEqual([f.titulo, f.pasta_final, f.confere], ["Filme nº 603 (?)", "Filme nº 603", null]);
+});
