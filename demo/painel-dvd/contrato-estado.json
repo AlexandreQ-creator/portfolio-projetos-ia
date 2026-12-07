@@ -1,0 +1,6 @@
+{
+ "estado": ["atualizado_em", "discos", "gaveta", "letreiro", "livro", "tarefas"],
+ "gaveta": ["copia", "estado", "rotulo", "sugestao"],
+ "disco": ["alternativas", "confere", "conversao", "copia", "destino_conversao", "erro", "etapa", "etapa_indice", "eventos", "falha", "idiomas_audio", "log_conversao", "n", "pasta", "pasta_final", "rotulo", "tamanho_disco", "titulo", "tmdb"],
+ "letreiro": ["aprovar", "converter", "pronto"]
+}

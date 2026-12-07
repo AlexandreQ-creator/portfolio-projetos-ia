@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<!-- Assinado por: Claude Code — 2026-12-04 18:40 (Task 6: página do painel Novo DVD, a partir da maquete v2 aprovada) -->
+<!-- Página do painel: só a moldura. Todo número e todo nome vêm de /api/estado (painel.js). -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Estúdio do Acervo — Novo DVD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=Limelight&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link href="painel.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- ornamentos (os mesmos da maquete v2) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="leque" viewBox="0 0 150 104">
+      <g fill="none" stroke="#5A4318" stroke-linecap="square">
+        <g stroke-width="2.2">
+          <path d="M0 104 L0 0"/><path d="M0 104 L28 0"/><path d="M0 104 L58 0"/><path d="M0 104 L92 0"/>
+          <path d="M0 104 L130 2"/><path d="M0 104 L150 30"/><path d="M0 104 L150 66"/>
+        </g>
+        <g stroke-width="1.4">
+          <path d="M0 104 L14 0"/><path d="M0 104 L43 0"/><path d="M0 104 L74 0"/><path d="M0 104 L111 0"/>
+          <path d="M0 104 L150 14"/><path d="M0 104 L150 48"/><path d="M0 104 L150 88"/>
+        </g>
+        <g stroke-width="2">
+          <path d="M0 80 A80 80 0 0 0 80 104" transform="translate(0 0)" opacity="0"/>
+          <path d="M0 24 A104 104 0 0 1 100 104" stroke="#F3DE9A" opacity=".8"/>
+          <path d="M0 40 A88 88 0 0 1 88 104"/>
+          <path d="M0 62 A66 66 0 0 1 66 104"/>
+          <path d="M0 84 A44 44 0 0 1 44 104" stroke="#F3DE9A" opacity=".8"/>
+        </g>
+      </g>
+      <path d="M0 104 L0 86 A18 18 0 0 1 18 104Z" fill="#5A4318"/>
+    </symbol>
+    <symbol id="chevrons" viewBox="0 0 1200 16" preserveAspectRatio="none">
+      <path d="M0 8 H540 M660 8 H1200" stroke="#8C6D2A" stroke-width="1.5" fill="none"/>
+      <path d="M0 3 H520 M680 3 H1200 M0 13 H520 M680 13 H1200" stroke="#5A4318" stroke-width="1" fill="none" opacity=".8"/>
+      <g fill="none" stroke="#C9A54A" stroke-width="2.5" stroke-linecap="square">
+        <path d="M548 1 L560 8 L548 15 M562 1 L574 8 L562 15 M576 1 L588 8 L576 15"/>
+        <path d="M652 1 L640 8 L652 15 M638 1 L626 8 L638 15 M624 1 L612 8 L624 15"/>
+        <path d="M594 2 L600 8 L594 14 M606 2 L600 8 L606 14" stroke="#E6C770"/>
+      </g>
+    </symbol>
+    <symbol id="disco" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="48" fill="#cfd2cc" stroke="#6b6e68" stroke-width="2"/>
+      <circle cx="50" cy="50" r="40" fill="none" stroke="#8d9a96" stroke-width="1"/>
+      <circle cx="50" cy="50" r="32" fill="none" stroke="#b6c3bf" stroke-width="1"/>
+      <circle cx="50" cy="50" r="24" fill="none" stroke="#8d9a96" stroke-width="1"/>
+      <path d="M50 50 L90 30 A45 45 0 0 1 95 50Z" fill="#ffffff" opacity=".55"/>
+      <path d="M50 50 L10 70 A45 45 0 0 1 5 50Z" fill="#E6C770" opacity=".45"/>
+      <circle cx="50" cy="50" r="14" fill="#2b2118" stroke="#C9A54A" stroke-width="3"/>
+      <circle cx="50" cy="50" r="5" fill="#0d0907"/>
+    </symbol>
+  </defs>
+</svg>
+
+<p role="note" style="margin:0;padding:10px 14px;background:#F3DE9A;color:#2b2118;font:600 15px/1.4 'Josefin Sans',sans-serif;text-align:center">Demonstração: dados fictícios, nada é copiado. <a href="https://github.com/AlexandreQ-creator/portfolio-projetos-ia/blob/main/projetos/05-do-dvd-na-estante.md" style="color:#2b2118">Conheça a história do projeto</a></p>
+
+<main class="gabinete" id="painel-raiz" aria-busy="true">
+<div class="frente">
+  <div class="degraus" aria-hidden="true"></div>
+
+  <header class="faixa">
+    <svg class="leque e" aria-hidden="true"><use href="#leque"/></svg>
+    <div class="titulo">
+      <h1>ESTÚDIO DO ACERVO</h1>
+      <div class="sub">NOVO DVD</div>
+      <div class="filetes" aria-hidden="true"></div>
+    </div>
+    <svg class="leque d" aria-hidden="true"><use href="#leque"/></svg>
+    <div class="relogio"><span class="contador m" id="c-relogio" role="img" aria-label="Hora"></span></div>
+    <div class="selo" id="selo" role="status">Lendo o painel…</div>
+  </header>
+
+  <div class="corpo">
+
+    <!-- LETREIRO -->
+    <section class="letreiro" aria-label="Contagem da fila">
+      <div class="gravado rot">Letreiro</div>
+      <div class="mostrador"><span class="contador g" data-chave="aprovar" role="img" aria-label="Aprovar: lendo"></span><span class="gravado">Aprovar</span></div>
+      <div class="mostrador"><span class="contador g" data-chave="converter" role="img" aria-label="Converter: lendo"></span><span class="gravado">Converter</span></div>
+      <div class="mostrador"><span class="contador g" data-chave="pronto" role="img" aria-label="Pronto: lendo"></span><span class="gravado">Pronto</span></div>
+    </section>
+    <div class="aviso-geral" id="aviso-geral" role="status" aria-live="polite">
+      <div class="luz ambar pisca"><i></i><span>Espera</span></div>
+      <p><strong>Ligando o painel</strong><span>Lendo o estado dos discos…</span></p>
+    </div>
+
+    <div class="sep" aria-hidden="true"><svg preserveAspectRatio="none"><use href="#chevrons"/></svg></div>
+
+    <!-- GAVETA + AÇÕES -->
+    <div class="duas">
+      <section class="placa" aria-labelledby="h-gaveta">
+        <div class="rebites"></div>
+        <h2 class="gravado" id="h-gaveta">Gaveta (leitor)</h2>
+        <div class="lampadas" id="luzes-gaveta" style="margin-bottom:16px">
+          <div class="luz" data-luz="aberta"><i></i><span>Gaveta <b class="sr">apagada</b></span></div>
+          <div class="luz" data-luz="lendo"><i></i><span>Lendo <b class="sr">apagada</b></span></div>
+          <div class="luz" data-luz="pronto"><i></i><span>Pronto <b class="sr">apagada</b></span></div>
+          <div class="luz" data-luz="erro"><i></i><span>Erro <b class="sr">apagada</b></span></div>
+        </div>
+        <div class="leitor">
+          <svg class="disco parado" id="disco-gaveta" aria-hidden="true"><use href="#disco"/></svg>
+          <dl class="ficha" style="margin:0">
+            <dt>Disco lido</dt><dd id="g-rotulo">—</dd>
+            <dt>Sugestão</dt><dd class="tit" id="g-sugestao">—</dd>
+          </dl>
+        </div>
+        <p class="motivo" id="g-texto"></p>
+        <div id="g-copia" hidden>
+          <div class="tubo" id="tubo-copia" role="progressbar" aria-label="Cópia do disco (estimativa)" aria-valuemin="0" aria-valuemax="100">
+            <div class="liquido"></div><div class="graduado"></div>
+          </div>
+          <div class="leitura"><span><span class="contador p" id="c-gb" role="img"></span> <span id="copia-tot"></span></span><span id="copia-pct"><b style="margin-right:6px">~</b><span class="contador p" id="c-cpct" role="img"></span> <b>% estimado</b></span></div>
+        </div>
+      </section>
+
+      <section class="placa" aria-labelledby="h-acoes">
+        <div class="rebites"></div>
+        <h2 class="gravado" id="h-acoes">Ações da fila</h2>
+        <div class="acoes">
+          <button class="campainha" type="button" id="b-copiar" aria-pressed="false" aria-describedby="copiar-dica">
+            <span class="aro"><span class="tampa"></span></span>
+            <span class="gravado" id="b-copiar-tx">Copiar disco</span>
+          </button>
+          <div class="luz" id="luz-copia"><i></i><span>Cópia ligada <b class="sr">apagada</b></span></div>
+          <button class="bt" type="button" id="b-aprovar-todos" aria-describedby="aprovar-dica">Aprovar todos</button>
+        </div>
+        <p class="motivo" id="copiar-dica">Liga a cópia automática: cada disco posto na gaveta é copiado para o NAS.</p>
+        <p class="motivo sr" id="aprovar-dica">Aprova a sugestão 1 de todos os discos que esperam aprovação.</p>
+        <div class="acoes acoes-linha2">
+          <button class="bt escuro" type="button" id="b-preparar" disabled aria-describedby="falta">Preparar fila no HandBrake</button>
+          <span class="motivo" id="falta"></span>
+        </div>
+        <div class="aviso-espera" id="aviso-espera" hidden>
+          <div class="luz ambar pisca" style="min-width:auto"><i></i><span class="sr">Espera</span></div>
+          <p><strong>Aguardando você</strong>Aperte Iniciar na janela do HandBrake.</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="sep" aria-hidden="true"><svg preserveAspectRatio="none"><use href="#chevrons"/></svg></div>
+
+    <!-- CARTÕES (um por disco, montados pelo painel.js) -->
+    <section aria-labelledby="h-discos">
+      <h2 class="gravado" id="h-discos">Discos na fila</h2>
+      <p class="vazio" id="discos-vazio" hidden>Nenhum disco na fila. Ponha um DVD na gaveta e aperte COPIAR DISCO.</p>
+      <div class="grade" id="grade"></div>
+    </section>
+
+    <div class="sep" aria-hidden="true"><svg preserveAspectRatio="none"><use href="#chevrons"/></svg></div>
+
+    <!-- LIVRO DE BORDO -->
+    <section aria-labelledby="h-livro">
+      <h2 class="gravado" id="h-livro">Livro de bordo</h2>
+      <div class="livro" tabindex="0" aria-label="Livro de bordo, mais recente primeiro"><ol id="livro"><li><span>Lendo…</span></li></ol></div>
+    </section>
+
+    <details class="tecnicos" id="detalhes">
+      <summary>Detalhes técnicos</summary>
+      <div class="conteudo">
+        <p>Esta gaveta fica fechada. Só serve para quem precisa investigar um problema: mostra o registro do kit, sem tradução.</p>
+        <div id="det-avisos"></div>
+        <div class="det-escolha">
+          <label class="campo claro" for="det-tarefa">Registro da tarefa</label>
+          <select id="det-tarefa"></select>
+          <button class="bt escuro pequeno" type="button" id="det-ler">Ler de novo</button>
+        </div>
+        <pre id="det-linhas" tabindex="0" aria-label="Últimas linhas do registro"></pre>
+      </div>
+    </details>
+  </div>
+  <div class="degraus" style="margin-top:22px;transform:scaleY(-1)" aria-hidden="true"></div>
+</div>
+</main>
+
+<!-- plaqueta de mensagens (resultado de cada botão) -->
+<div class="plaqueta" id="plaqueta" role="status" aria-live="polite" hidden>
+  <p id="plaqueta-tx"></p>
+  <button class="bt escuro pequeno" type="button" id="plaqueta-fechar">Fechar aviso</button>
+</div>
+
+<!-- DIÁLOGO: nome do filme (alternativas ou busca) -->
+<dialog id="dlg-nome" aria-labelledby="t-nome">
+  <div class="dlg-sombra"><form method="dialog" class="placa-latao" id="f-nome">
+    <h2 id="t-nome">Qual é o filme deste disco?</h2>
+    <p id="nome-intro"></p>
+    <fieldset class="alts" id="alts"><legend class="sr">Alternativas</legend></fieldset>
+    <label class="campo" for="livre" id="livre-rot">Outro nome ou número do TMDb</label>
+    <input class="campo-txt" id="livre" type="text" placeholder="nome do filme ou número do TMDb" autocomplete="off" aria-describedby="livre-dica">
+    <div class="sim-dica" id="livre-dica">TMDb é o catálogo de filmes da internet: o número do filme fica no endereço da página dele. Nome com ano no fim (ex.: The Wave 2008) busca de novo.</div>
+    <div class="aviso-latao">Depois de converter não dá para trocar o nome.</div>
+    <div class="dlg-botoes">
+      <button class="bt escuro" type="button" data-fechar>Cancelar</button>
+      <button class="bt" type="submit" id="b-nome-ok">Aprovar este nome</button>
+    </div>
+  </form></div>
+</dialog>
+
+<!-- DIÁLOGO: apagar backup -->
+<dialog id="dlg-apagar" aria-labelledby="t-apagar">
+  <div class="dlg-sombra"><form method="dialog" class="placa-latao" id="f-apagar">
+    <span class="risco">RISCO: destrutivo</span>
+    <h2 id="t-apagar">Apagar a cópia?</h2>
+    <p id="apagar-texto"></p>
+    <label class="campo" for="sim">Digite sim para apagar</label>
+    <input class="campo-txt" id="sim" type="text" autocomplete="off" aria-describedby="sim-dica">
+    <div class="sim-dica" id="sim-dica">O botão só acende quando você digitar sim.</div>
+    <div class="dlg-botoes">
+      <button class="bt escuro" type="button" data-fechar>Cancelar</button>
+      <button class="bt perigo" type="submit" id="b-apagar-ok" disabled>Apagar de vez</button>
+    </div>
+  </form></div>
+</dialog>
+
+<script src="demo.js"></script>
+<script src="painel.js"></script>
+</body>
+</html>
