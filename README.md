@@ -1,6 +1,6 @@
 # Portfólio de Projetos de IA — Alexandre W. F. Denófrio
 
-Analista Sênior de Master Data & Operações Logísticas | Governança de Dados (MDM) & Governança de IA | LLM, IA Agêntica & Prompt Engineering | SAP, KNIME & Power BI | P&G
+Analista Sênior de Master Data & Operações Logísticas | Governança de Dados (MDM) & Governança de IA | LLM, IA Agêntica & Prompt Engineering | SAP, KNIME & Power BI | ex-P&G
 
 [LinkedIn](https://www.linkedin.com/in/alexandrewfdenófrio) · São Paulo, Brasil
 
@@ -23,6 +23,7 @@ Importante: por política de confidencialidade, nenhum prompt de produção, dad
 | Framework de Engenharia de Prompts & Automação Multi-IA | Framework portátil (ChatGPT, Gemini, Claude) de módulos reutilizáveis para engenharia de prompts | [ver projeto](./projetos/03-framework-prompt-engineering.md) |
 | Kit "IA de menos" | 4 prompts para estruturar um processo com IA, da receita de bolo ao diretor que coordena especialistas | [baixar o kit](./ia-de-menos/) |
 | Servidor caseiro em Linux operado com agentes de IA | PC antigo vira servidor da família (Jellyfin, Immich, LLM local) administrado com agentes de IA sob regras de verificação: risco e fonte em todo comando, conferência por hash e auditoria de sessão | [ver projeto](./projetos/04-servidor-caseiro-linux-ia.md) · [código: buscar-assunto](./ferramentas/buscar-assunto/) |
+| Do DVD na estante ao filme na sala | A história do projeto e o painel que criei para quem não usa terminal | [ler a história](./projetos/05-do-dvd-na-estante.md) · [usar a demonstração](https://alexandreq-creator.github.io/portfolio-projetos-ia/demo/painel-dvd/) |
 
 ---
 
