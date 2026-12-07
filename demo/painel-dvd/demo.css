@@ -1,0 +1,20 @@
+/* Ajustes só da demonstração: o painel original foi desenhado para a tela do computador. */
+@media (max-width: 640px) {
+  .faixa { height: auto; padding: 10px 8px; grid-template-columns: minmax(0, 1fr); }
+  .faixa .leque { display: none; }
+  .titulo { grid-column: 1; min-width: 0; }
+  .titulo h1 { font-size: 26px; line-height: 1.15; }
+  .titulo .sub { letter-spacing: .25em; }
+  .relogio, .selo { position: static; justify-self: center; margin-top: 8px; }
+  .corpo { padding: 14px 10px 0; }
+  .placa { padding: 18px 14px; min-width: 0; }
+  .duas, .letreiro, .grade { grid-template-columns: minmax(0, 1fr); }
+  .gravado { letter-spacing: .12em; }
+  .cab { display: flex; flex-wrap: wrap; gap: 8px; }
+  .lampadas { flex-wrap: wrap; gap: 12px; }
+  .luz { min-width: 52px; }
+  .leitor { flex-wrap: wrap; }
+  .ficha { min-width: 0; flex-basis: 100%; overflow-wrap: anywhere; }
+  .regua li { min-width: 0; font-size: 9px; letter-spacing: 0; overflow-wrap: anywhere; }
+  .regua { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
